@@ -10,15 +10,15 @@ Full design + decisions: [`docs/DESIGN.md`](docs/DESIGN.md).
 ```text
 aligned/
   apps/
-    web/    @aligned/web   — Next.js (App Router, TS, Sass Modules)
-    api/    @aligned/api   — Express + Drizzle + Postgres backend
-    mobile/                — Expo / React Native (added in Phase 4)
+    web/    @aligned/web   - Next.js (App Router, TS, Sass Modules)
+    api/    @aligned/api   - Express + Drizzle + Postgres backend
+    mobile/                - Expo / React Native (added in Phase 4)
   packages/
-    core/   @aligned/core  — shared TS: types, API client, free-slot algorithm
-  docker-compose.yml       — local Postgres 17
+    core/   @aligned/core  - shared TS: types, API client, free-slot algorithm
+  docker-compose.yml       - local Postgres 17
 ```
 
-(Deploy/orchestration lives in a SEPARATE `aligned-deploy` repo — see DESIGN.md #3.)
+(Deploy/orchestration lives in a SEPARATE `aligned-deploy` repo - see DESIGN.md #3.)
 
 ## Tech
 
@@ -47,7 +47,7 @@ Stop the DB with `pnpm db:down` (data persists in a named volume).
 
 ## Database
 
-Schema lives in [`apps/api/src/db/schema.ts`](apps/api/src/db/schema.ts) — 7 tables:
+Schema lives in [`apps/api/src/db/schema.ts`](apps/api/src/db/schema.ts) - 7 tables:
 `users · friendships · blocks · calendars · events · calendar_shares · messages`.
 
 ```sh
@@ -59,5 +59,5 @@ pnpm --filter @aligned/api db:studio     # browse the DB in Drizzle Studio
 ## Status
 
 Phase 1 scaffold complete: monorepo + Postgres + the full schema (migrated). Next:
-build features — auth → profiles → friends → calendars → events → the free-slot merge
-(see `docs/DESIGN.md` "Phase 1 — step order").
+build features - auth → profiles → friends → calendars → events → the free-slot merge
+(see `docs/DESIGN.md` "Phase 1 - step order").
